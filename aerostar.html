@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aerostar Bangla Food: Pax Dashboard</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#1b2733;--mute:#5d6b79;--line:#dde3e9;--c1:#0f6b6b;--c2:#c98a1b;--c3:#3f5da8;--c4:#b4483c;--c5:#6f8f3a;--c6:#9aa5b1;--heat:15,107,107;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12181f;--card:#1b242d;--ink:#e6ebf0;--mute:#98a6b3;--line:#2c3844;--c1:#3fb5b0;--c2:#e0a93e;--c3:#7d98e0;--c4:#e0786b;--c5:#9ec45a;--c6:#6c7a88;--heat:63,181,176}}
+:root[data-theme="dark"]{--bg:#12181f;--card:#1b242d;--ink:#e6ebf0;--mute:#98a6b3;--line:#2c3844;--c1:#3fb5b0;--c2:#e0a93e;--c3:#7d98e0;--c4:#e0786b;--c5:#9ec45a;--c6:#6c7a88;--heat:63,181,176}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.k b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.k span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:14px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+h2{font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--c3);outline-offset:2px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mute);font-size:11px;font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.sbar{display:grid;grid-template-columns:64px 1fr 76px;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.sbar .t{height:14px;background:var(--bg);border-radius:3px;overflow:hidden}
+.sbar .t div{height:100%;background:var(--c1)}
+.sbar em{font-style:normal;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+th{color:var(--mute);font-weight:600}
+tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+td.z{color:var(--line)}
+.note{color:var(--mute);font-size:13px;margin:14px 0 0}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:5px 9px;border-radius:5px;font-size:12px;display:none;z-index:5}
+.filt{margin-bottom:12px}.frow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}.frow .chips{margin:0}.frow label,.lab{font-size:13px;color:var(--mute)}
+input[type=date]{font:inherit;font-size:13px;margin-left:4px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+#status{margin:2px 0 0;font-size:13px}.empty{color:var(--mute);padding:18px 4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Aerostar Bangla Food: pax dashboard</h1>
+<p class="sub">2 Nov to 1 Dec 2026. Built from the daily order lists posted in the WhatsApp group.</p>
+<div class="card filt"><div class="frow"><label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label><span class="chips" id="presets" role="group" aria-label="Quick date ranges"></span><button class="chip" id="reset" type="button">Reset filters</button></div><div class="frow"><span class="lab">Sites</span><span class="chips" id="schips" role="group" aria-label="Filter by site"></span></div><p class="sub" id="status"></p></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+ <div class="card"><h2>Pax per day by site</h2><div id="chart"></div><div class="legend" id="legend"></div></div>
+ <div class="card"><h2>Total pax by site</h2><div id="sites"></div></div>
+</div>
+<div class="grid" style="grid-template-columns:1fr">
+ <div class="card"><h2>Weekly summary</h2><div class="scroll"><table id="weeks"></table></div></div>
+ <div class="card"><h2>Date-wise, site-wise detail</h2><div class="scroll"><table id="heat"></table></div></div>
+</div>
+<p class="note">Figures are ordered pax, not collected quantity. Spoiled food mentioned on 18 Nov is not deducted. Days with no list in the chat (5 to 9 Nov, 14, 22, 28, 29 Nov) are left out.</p>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const D={"2026-11-02":{CR106:9,"1SR":5,"8SW":6,MBS:3},"2026-11-03":{"8SW":3,"1SR":4,CR106:11,MBS:3,Leighton:2,PECP:5,SP1:1},"2026-11-04":{"8SW":5,CR106:11,MBS:3,Leighton:3,PECP:4},"2026-11-10":{"1SR":4,MBS:3,CR106:14,"8SW":5},"2026-11-11":{"1SR":4,CR106:11,STA:13},"2026-11-12":{"1SR":5,CR106:11},"2026-11-13":{CR106:12,"8SW":5,"1SR":4},"2026-11-15":{STA:7},"2026-11-16":{CR106:11,"8SW":4,"1SR":5,Micron:2,Leighton:2},"2026-11-17":{CR106:11,"8SW":5,"1SR":6,C991:3,Leighton:3},"2026-11-18":{CR106:10,"8SW":5,"1SR":6,C991:5,SP1:3},"2026-11-19":{CR106:12,"1SR":6},"2026-11-20":{CR106:13,"8SW":5,"1SR":4,C991:3,Leighton:6,Micron:4},"2026-11-21":{Leighton:29},"2026-11-23":{CR106:11,"8SW":6,"1SR":5,Store:3,MBS:4,Micron:2},"2026-11-24":{CR106:9,SP1:3,"1SR":7,MBS:3},"2026-11-25":{CR106:8,MBS:3,"1SR":8,SGP2:2,Micron:2,Store:3,"8SW":10},"2026-11-26":{"1SR":7,CR106:7,SGP2:4,MBS:2,SP1:3},"2026-11-27":{"1SR":8,CR106:8,SGP2:2,MBS:3,SP1:3,"8SW":8,Micron:2},"2026-11-30":{"1SR":7,"8SW":10,MBS:2,Micron:1,CR106:10,SP1:2},"2026-12-01":{"1SR":7,MBS:2,"8SW":10}};
+const dates=Object.keys(D),sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const tot={};dates.forEach(d=>{for(const s in D[d])tot[s]=(tot[s]||0)+D[d][s]});
+const sites=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]);
+const grand=sites.reduce((a,s)=>a+tot[s],0);
+const top5=sites.slice(0,5),col={};top5.forEach((s,i)=>col[s]="var(--c"+(i+1)+")");
+const fl=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"short"});
+const wd=d=>new Date(d+"T00:00:00").toLocaleDateString("en-GB",{weekday:"short"});
+const $=id=>document.getElementById(id);
+
+const st={from:dates[0],to:dates[dates.length-1],sel:new Set()};
+const wkOf=d=>{const dt=new Date(d+"T00:00:00"),m=new Date(dt);m.setDate(dt.getDate()-((dt.getDay()+6)%7));return m.toISOString().slice(0,10)};
+const weeks=[...new Set(dates.map(wkOf))],first=dates[0],last=dates[dates.length-1];
+$("from").min=$("to").min=first;$("from").max=$("to").max=last;
+const presets=[["All dates",first,last],["Last 7 days","2026-11-25",last],...weeks.map(w=>["Week of "+fl(w),w<first?first:w,(()=>{const e=new Date(w+"T00:00:00");e.setDate(e.getDate()+6);const s=e.toISOString().slice(0,10);return s>last?last:s})()])];
+function ctrl(){
+ $("from").value=st.from;$("to").value=st.to;
+ $("presets").innerHTML=presets.map((p,i)=>'<button class="chip" type="button" data-i="'+i+'" aria-pressed="'+(p[1]===st.from&&p[2]===st.to)+'">'+p[0]+'</button>').join("");
+ $("presets").querySelectorAll("button").forEach(b=>b.onclick=()=>{const p=presets[b.dataset.i];st.from=p[1];st.to=p[2];render()});
+ $("schips").innerHTML='<button class="chip" type="button" data-s="" aria-pressed="'+(st.sel.size===0)+'">All sites</button>'+sites.map(s=>'<button class="chip" type="button" data-s="'+s+'" aria-pressed="'+st.sel.has(s)+'">'+s+'</button>').join("");
+ $("schips").querySelectorAll("button").forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(!s)st.sel.clear();else{st.sel.has(s)?st.sel.delete(s):st.sel.add(s);if(st.sel.size===sites.length)st.sel.clear()}render()})}
+$("from").onchange=e=>{st.from=e.target.value||first;if(st.from>st.to)st.to=st.from;render()};
+$("to").onchange=e=>{st.to=e.target.value||last;if(st.to<st.from)st.from=st.to;render()};
+$("reset").onclick=()=>{st.from=first;st.to=last;st.sel.clear();render()};
+function render(){
+ ctrl();
+ const act=sites.filter(s=>!st.sel.size||st.sel.has(s));
+ const fd=dates.filter(d=>d>=st.from&&d<=st.to&&act.some(s=>D[d][s]));
+ const v=(d,s)=>act.includes(s)?(D[d][s]||0):0,dtot=d=>act.reduce((a,s)=>a+v(d,s),0);
+ const ft={};act.forEach(s=>ft[s]=fd.reduce((a,d)=>a+v(d,s),0));
+ const fs=act.filter(s=>ft[s]>0).sort((a,b)=>ft[b]-ft[a]),fg=fs.reduce((a,s)=>a+ft[s],0);
+ $("status").textContent=fd.length?"Showing "+fg+" pax across "+fd.length+" days and "+fs.length+" "+(fs.length===1?"site":"sites")+", "+fl(st.from)+" to "+fl(st.to)+".":"";
+ if(!fd.length){["kpis","chart","sites","weeks","heat"].forEach(i=>$(i).innerHTML='<div class="empty">No orders match these filters. Widen the date range or add more sites.</div>');$("legend").innerHTML="";return}
+ const day=fd.map(dtot),peak=Math.max(...day),pd=fd[day.indexOf(peak)];
+ $("kpis").innerHTML=[[fg,"Total pax"],[fd.length,"Days with orders"],[(fg/fd.length).toFixed(1),"Average pax per day"],[peak,"Peak day, "+fl(pd)],[fs[0]+" "+Math.round(ft[fs[0]]/fg*100)+"%","Top site, "+ft[fs[0]]+" pax"]].map(k=>'<div class="card k"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("");
+ // chart
+ const parts=[...top5.filter(s=>fs.includes(s))];if(fs.some(s=>!top5.includes(s)))parts.push("Others");
+ const val=(d,p)=>p==="Others"?fs.filter(s=>!top5.includes(s)).reduce((a,s)=>a+v(d,s),0):v(d,p);
+ const W=720,H=250,L=30,B=38,T=10,n=fd.length,bw=Math.min(60,(W-L)/n),off=L+((W-L)-bw*n)/2,mx=Math.max(5,Math.ceil(peak/5)*5),y=q=>T+(H-T-B)*(1-q/mx);
+ let g="";for(let q=0;q<=mx;q+=mx/5)g+='<line x1="'+L+'" x2="'+W+'" y1="'+y(q)+'" y2="'+y(q)+'" stroke="var(--line)"/><text x="'+(L-5)+'" y="'+(y(q)+4)+'" text-anchor="end">'+q+'</text>';
+ fd.forEach((d,i)=>{const x=off+i*bw+bw*.15,w=bw*.7;let acc=0;
+  parts.forEach(p=>{const q=val(d,p);if(!q)return;const y1=y(acc+q);g+='<rect data-t="'+fl(d)+" "+wd(d)+", "+p+": "+q+' pax" x="'+x+'" y="'+y1+'" width="'+w+'" height="'+(y(acc)-y1)+'" rx="1.5" style="fill:'+(p==="Others"?"var(--c6)":col[p])+'"/>';acc+=q});
+  g+='<text x="'+(x+w/2)+'" y="'+(y(acc)-3)+'" text-anchor="middle" style="fill:var(--ink)">'+acc+'</text><text x="'+(x+w/2)+'" y="'+(H-B+14)+'" text-anchor="middle">'+d.slice(8)+'</text><text x="'+(x+w/2)+'" y="'+(H-B+26)+'" text-anchor="middle" style="font-size:9px">'+wd(d).slice(0,2)+'</text>'});
+ $("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pax per day">'+g+'</svg>';
+ $("legend").innerHTML=parts.map(p=>'<span><i style="background:'+(p==="Others"?"var(--c6)":col[p])+'"></i>'+p+'</span>').join("")+'<span>Axis shows day of month, 01 after 30 is 1 Dec</span>';
+ const tip=$("tip");$("chart").querySelectorAll("rect").forEach(r=>{r.onmousemove=e=>{tip.style.display="block";tip.textContent=r.dataset.t;tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY+12+"px"};r.onmouseleave=()=>tip.style.display="none"});
+ // site bars
+ $("sites").innerHTML=fs.map(s=>'<div class="sbar"><span>'+s+'</span><div class="t"><div style="width:'+ft[s]/ft[fs[0]]*100+'%"></div></div><em>'+ft[s]+" ("+(ft[s]/fg*100).toFixed(0)+'%)</em></div>').join("");
+ // weekly
+ const wk={};fd.forEach(d=>{const k=wkOf(d),o=wk[k]=wk[k]||{p:0,n:0,s:{}};o.p+=dtot(d);o.n++;fs.forEach(s=>{if(v(d,s))o.s[s]=(o.s[s]||0)+v(d,s)})});
+ $("weeks").innerHTML='<thead><tr><th>Week starting</th><th>Days</th><th>Total pax</th><th>Avg per day</th><th>Top site</th></tr></thead><tbody>'+Object.keys(wk).map(k=>{const w=wk[k],t=Object.keys(w.s).sort((a,b)=>w.s[b]-w.s[a])[0];return'<tr><td>'+fl(k<first?first:k)+'</td><td>'+w.n+'</td><td>'+w.p+'</td><td>'+(w.p/w.n).toFixed(1)+'</td><td>'+t+" ("+w.s[t]+')</td></tr>'}).join("")+'</tbody>';
+ // detail
+ const cm=Math.max(...fd.flatMap(d=>fs.map(s=>v(d,s))));
+ $("heat").innerHTML='<thead><tr><th>Date</th>'+fs.map(s=>'<th>'+s+'</th>').join("")+'<th>Total</th></tr></thead><tbody>'+fd.map(d=>'<tr><td>'+fl(d)+" "+wd(d)+'</td>'+fs.map(s=>{const q=v(d,s);return q?'<td style="background:rgba(var(--heat),'+(0.08+q/cm*0.55).toFixed(2)+')">'+q+'</td>':'<td class="z">0</td>'}).join("")+'<td><b>'+dtot(d)+'</b></td></tr>').join("")+'</tbody><tfoot><tr><td>Total</td>'+fs.map(s=>'<td>'+ft[s]+'</td>').join("")+'<td>'+fg+'</td></tr></tfoot>';
+}
+render();
+</script>
+</body>
+</html>
