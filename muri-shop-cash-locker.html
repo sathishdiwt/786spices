@@ -541,12 +541,12 @@
     if (mode === 'in'){
       const c = parseFloat(cashIn.value) || 0;
       const co = parseFloat(coinsIn.value) || 0;
-      lines.push('*ⒸⒶⓈⒽ-ⒾⓃ Cash-In*');
+      lines.push('*ⒸⒶⓈⒽ-ⒾⓃ*');
       lines.push(`Cash: ${fmt(c)}`);
       lines.push(`Coins: ${fmt(co)}`);
       lines.push(`*Total Cash In: ${fmt(c + co)}*`);
     } else {
-      lines.push('*Cash-Out*');
+      lines.push('*🅒🅐🅢🅗-🅞🅤🅣*');
       let total = 0;
       let i = 0;
       outEntries.querySelectorAll('.out-entry').forEach(row => {
